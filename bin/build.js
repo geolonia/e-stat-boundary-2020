@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 // data/shape/ の都道府県ごとのアーカイブ（scripts/download.sh で取得）から、
-// 市区町村ごとのファイル docs/<都道府県コード>/<市区町村コード>.json を作る。
+// 市区町村ごとのファイル docs/<都道府県コード>/<市区町村コード>.json と、その一覧 docs/index.json を作る。
 //
 // - 形は間引く。mapshaper は隣り合う区域が共有する境界を同じように間引くので、区域の間に隙間はできない。
 //   keep-shapes で、間引いても区域（Feature）は消さない。
@@ -14,6 +14,7 @@ const fs = require('fs')
 const os = require('os')
 const path = require('path')
 const mapshaper = require('mapshaper')
+const { writeIndex } = require('./write-index')
 
 const root = path.dirname(__dirname)
 const shapeDir = path.join(root, 'data', 'shape')
@@ -129,7 +130,8 @@ const main = async () => {
   }
   // keep-shapes で区域は消えないはず。1 つでも消えたら止める
   if (records !== EXPECTED_RECORDS) throw new Error(`expected ${EXPECTED_RECORDS} areas, wrote ${records}`)
-  console.log(`wrote ${total} files, ${records} areas, from ${zips.length} archives`)
+  writeIndex()
+  console.log(`wrote ${total} files and index.json, ${records} areas, from ${zips.length} archives`)
 }
 
 main().catch((e) => {

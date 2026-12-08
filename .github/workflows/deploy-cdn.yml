@@ -14,7 +14,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # The deploy role trusts only `repo:geolonia/e-stat-boundary-2020:ref:refs/heads/master`.
+    # The deploy role trusts only the master branch of this repository, by its immutable OIDC subject
+    # (`repo:geolonia@42296593/e-stat-boundary-2020@1489116736:ref:refs/heads/master`).
     # Do not add `environment:` here: it changes the OIDC subject and the role can no longer be assumed.
     if: github.ref == 'refs/heads/master'
     # Job-level, so a manual run from another branch (skipped by the `if:` above) does not take

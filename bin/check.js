@@ -4,6 +4,7 @@
 
 const path = require('path')
 const fs = require('fs')
+const { listAdmins } = require('./write-index')
 
 const docs = path.join(path.dirname(__dirname), 'docs')
 const errors = []
@@ -54,8 +55,9 @@ const checkFile = (file, pref, json) => {
       return
     }
     // 文字コードを読み違えると U+FFFD（置換文字）が入る
-    if (p.S_NAME !== null && (typeof p.S_NAME !== 'string' || p.S_NAME.includes('�'))) {
-      errors.push(`${file}: S_NAME must be a correctly decoded string or null`)
+    // 名前の無い区域は空文字（null ではない）
+    if (typeof p.S_NAME !== 'string' || p.S_NAME.includes('�')) {
+      errors.push(`${file}: S_NAME must be a correctly decoded string`)
       return
     }
     features++
@@ -83,6 +85,16 @@ for (const pref of fs.readdirSync(docs).sort()) {
     }
     checkFile(file, pref, json)
   }
+}
+
+// index.json はファイルの一覧と過不足なく一致すること
+try {
+  const index = JSON.parse(fs.readFileSync(path.join(docs, 'index.json'), 'utf8'))
+  const keys = Object.keys(index).sort().join(',')
+  if (keys !== 'admins') errors.push(`index.json: keys must be exactly admins, found ${keys}`)
+  if (JSON.stringify(index.admins) !== JSON.stringify(listAdmins())) errors.push('index.json: admins does not match the files in docs/ (run node bin/write-index.js)')
+} catch (e) {
+  errors.push(`index.json: ${e.message}`)
 }
 
 if (prefectures !== EXPECTED_PREFECTURES) errors.push(`expected ${EXPECTED_PREFECTURES} prefectures, found ${prefectures}`)
