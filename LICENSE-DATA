@@ -1,0 +1,22 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+The files under docs/ are derived from the small-area boundaries of the 2020 Population Census of Japan, published through e-Stat by the National Statistics Center.
+
+  出典：「令和2年国勢調査 小地域（町丁・字等別）境界データ」
+  （政府統計の総合窓口(e-Stat) https://www.e-stat.go.jp/ ）
+
+e-Stat applies 政府標準利用規約（第2.0版）, which states that it is compatible with CC BY 4.0:
+
+  本利用ルールは、クリエイティブ・コモンズ・ライセンスの表示 4.0 国際（…）と互換性があり、本利用ルールが適用されるコンテンツはCC BYに従うことでも利用することができます。
+
+  https://www.e-stat.go.jp/terms-of-use
+
+The terms ask that a modification be declared separately from the attribution:
+
+  本データは「令和2年国勢調査 小地域（町丁・字等別）境界データ」（総務省統計局、政府統計の総合窓口(e-Stat)）を加工して作成しています。加工の内容は次のとおりです。
+
+  1. 都道府県ごとのシェープファイルを、市区町村ごとの GeoJSON に分けた
+  2. 形を間引き、座標を小数 5 桁に丸めた
+  3. 属性は KEY_CODE、S_NAME、HCODE だけを残した（値は変えていない）
+  4. 複数の部分からなる区域は、同じ属性を持つ Polygon に分けた
