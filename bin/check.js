@@ -4,6 +4,7 @@
 
 const path = require('path')
 const fs = require('fs')
+const { listAdmins } = require('./write-index')
 
 const docs = path.join(path.dirname(__dirname), 'docs')
 const errors = []
@@ -83,6 +84,16 @@ for (const pref of fs.readdirSync(docs).sort()) {
     }
     checkFile(file, pref, json)
   }
+}
+
+// index.json はファイルの一覧と過不足なく一致すること
+try {
+  const index = JSON.parse(fs.readFileSync(path.join(docs, 'index.json'), 'utf8'))
+  const keys = Object.keys(index).sort().join(',')
+  if (keys !== 'admins') errors.push(`index.json: keys must be exactly admins, found ${keys}`)
+  if (JSON.stringify(index.admins) !== JSON.stringify(listAdmins())) errors.push('index.json: admins does not match the files in docs/ (run node bin/write-index.js)')
+} catch (e) {
+  errors.push(`index.json: ${e.message}`)
 }
 
 if (prefectures !== EXPECTED_PREFECTURES) errors.push(`expected ${EXPECTED_PREFECTURES} prefectures, found ${prefectures}`)
