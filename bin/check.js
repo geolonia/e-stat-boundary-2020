@@ -55,8 +55,9 @@ const checkFile = (file, pref, json) => {
       return
     }
     // 文字コードを読み違えると U+FFFD（置換文字）が入る
-    if (p.S_NAME !== null && (typeof p.S_NAME !== 'string' || p.S_NAME.includes('�'))) {
-      errors.push(`${file}: S_NAME must be a correctly decoded string or null`)
+    // 名前の無い区域は空文字（null ではない）
+    if (typeof p.S_NAME !== 'string' || p.S_NAME.includes('�')) {
+      errors.push(`${file}: S_NAME must be a correctly decoded string`)
       return
     }
     features++
